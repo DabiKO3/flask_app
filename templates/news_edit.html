@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit News</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>ANIMATION</h1>
+    <a class="button" href="{{ url_for('news_list') }}">◀ BACK</a>
+</header>
+
+<div class="window">
+    <div class="window-title">EDIT NEWS ENTRY</div>
+
+    <form method="post">
+        <label>📰 Title</label>
+        <input name="title" value="{{ news[1] }}">
+
+        <label>📝 Content</label>
+        <textarea name="content">{{ news[2] }}</textarea>
+
+        <button type="submit">✔ UPDATE</button>
+    </form>
+</div>
+
+</body>
+</html>

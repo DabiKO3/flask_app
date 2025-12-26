@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Animations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>ANIMATION DATABASE</h1>
+    <a class="button" href="{{ url_for('index') }}">HOME</a>
+    <a class="button" href="{{ url_for('animation_create') }}">+ ADD</a>
+</header>
+
+<main class="window">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Original</th>
+                <th>Type</th>
+                <th>Year</th>
+                <th>Duration</th>
+                <th>Description</th>
+                <th>Studio</th>
+                <th>Age</th>
+                <th>Rating</th>
+                <th>Genres</th>
+                <th>Platforms</th>
+                <th>Directors</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for anim in animations %}
+            <tr>
+                {% for val in anim %}
+                    <td>{{ val }}</td>
+                {% endfor %}
+                <td>
+                    <a class="button" href="{{ url_for('animation_edit', id=anim[0]) }}">EDIT</a>
+                    <a class="button delete" href="{{ url_for('animation_delete', id=anim[0]) }}">DEL</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        {% if page > 1 %}
+            <a class="button" href="{{ url_for('animations', page=page-1) }}">◀ PREV</a>
+        {% endif %}
+        PAGE {{ page }} / {{ total_pages }}
+        {% if page < total_pages %}
+            <a class="button" href="{{ url_for('animations', page=page+1) }}">NEXT ▶</a>
+        {% endif %}
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='js/confirm.js') }}"></script>
+</body>
+</html>

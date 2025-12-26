@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Animation Web Service</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>ANIMATION</h1>
+</header>
+
+<main class="window">
+
+    <div class="window-title">MAIN SYSTEM PANEL</div>
+
+    <!-- STATUS BAR -->
+    <div style="
+        border: 3px solid #2b2b3a;
+        padding: 8px;
+        margin-bottom: 16px;
+        background:#f8f4ff;
+        font-size:18px;">
+        STATUS: <strong>ONLINE</strong> <br>
+        MODULES LOADED: <strong>ANIMATION / NEWS</strong>
+    </div>
+
+    <!-- PIXEL ICON ROW -->
+    <div style="text-align:center; margin:20px 0; font-size:42px;">
+        🐱‍👤 🎬 📰 💾 ⭐
+    </div>
+
+    <!-- MENU BUTTONS -->
+    <div style="text-align:center; margin-top:20px;">
+        <a class="button" href="{{ url_for('animations') }}">📂 ANIMATIONS</a>
+        <a class="button" href="{{ url_for('news_list') }}">📰 NEWS</a>
+    </div>
+
+    <!-- PIXEL INFO PANELS -->
+    <div style="
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+        margin-top:24px;
+        font-size:17px;">
+
+        <div style="border:3px solid #2b2b3a; padding:10px; background:#fff;">
+            <strong>🎮 TIP:</strong><br>
+            Manage your animation database like an RPG inventory.
+        </div>
+
+        <div style="border:3px solid #2b2b3a; padding:10px; background:#fff;">
+            <strong>📢 SYSTEM:</strong><br>
+            Check NEWS for latest updates and announcements.
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

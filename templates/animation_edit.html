@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Animation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>ANIMATION</h1>
+    <a class="button" href="{{ url_for('animations') }}">◀ BACK</a>
+</header>
+
+<div class="window">
+    <div class="window-title">EDIT ANIMATION DATA</div>
+
+    <form method="post">
+        <label>🎬 Title</label>
+        <input name="title" value="{{ anim[1] }}" required>
+
+        <label>🈶 Original Title</label>
+        <input name="original_title" value="{{ anim[2] }}">
+
+        <label>📁 Type</label>
+        <input name="type" value="{{ anim[3] }}">
+
+        <label>📅 Release Year</label>
+        <input name="release_year" value="{{ anim[4] }}">
+
+        <label>⏱ Duration</label>
+        <input name="duration_minutes" value="{{ anim[5] }}">
+
+        <label>📝 Description</label>
+        <textarea name="description">{{ anim[6] }}</textarea>
+
+        <label>🏢 Studio</label>
+        <input name="studio" value="{{ anim[7] }}">
+
+        <label>🔞 Age Rating</label>
+        <input name="age_rating" value="{{ anim[8] }}">
+
+        <label>⭐ Rating</label>
+        <input name="rating" value="{{ anim[9] }}">
+
+        <label>🏷 Genres</label>
+        <input name="genres" value="{{ anim[10] }}">
+
+        <label>💻 Platforms</label>
+        <input name="platforms" value="{{ anim[11] }}">
+
+        <label>🎥 Directors</label>
+        <input name="directors" value="{{ anim[12] }}">
+
+        <button type="submit">✔ UPDATE DATA</button>
+    </form>
+</div>
+
+</body>
+</html>

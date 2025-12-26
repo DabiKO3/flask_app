@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>News</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>SYSTEM NEWS</h1>
+    <a class="button" href="{{ url_for('index') }}">HOME</a>
+    <a class="button" href="{{ url_for('news_create') }}">+ ADD</a>
+</header>
+
+<main class="window">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Content</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in news %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td>{{ item[2] }}</td>
+                <td>{{ item[3] }}</td>
+                <td>
+                    <a class="button" href="{{ url_for('news_edit', id=item[0]) }}">EDIT</a>
+                    <a class="button delete" href="{{ url_for('news_delete', id=item[0]) }}">DEL</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+
+<script src="{{ url_for('static', filename='js/confirm.js') }}"></script>
+</body>
+</html>
